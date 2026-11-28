@@ -36,7 +36,7 @@ function playSound() {
 function syncSound() {
   const playing = !audio.paused;
   soundButton.classList.toggle("playing", playing);
-  soundLabel.textContent = playing ? "Приостановить звук" : "Включить звук";
+  soundLabel.textContent = playing ? "Выключить звук" : "Включить звук";
 }
 audio.addEventListener("playing", () => {
   gesture.abort();
@@ -50,16 +50,27 @@ soundButton.addEventListener("click", () => {
 });
 // The first ordinary tap also unlocks sound when autoplay is restricted.
 document.addEventListener("click", event => {
-  if (event.isTrusted && !event.target.closest("#sound, .player")) playSound();
+  if (event.isTrusted && !event.target.closest("#sound")) playSound();
 }, {capture:true, signal:gesture.signal});
 playSound();
 
-document.querySelector("#copy").addEventListener("click", async () => {
-  const notice = document.querySelector("#notice");
+const copyButton = document.querySelector("#copy");
+const handle = document.querySelector("#handle");
+const notice = document.querySelector("#notice");
+let feedbackTimer;
+
+copyButton.addEventListener("click", async () => {
   try {
-    await navigator.clipboard.writeText("_mamont1k_");
+    await navigator.clipboard.writeText(handle.textContent);
+    copyButton.setAttribute("data-copied", "");
     notice.textContent = "Ник скопирован";
   } catch {
-    notice.textContent = "Скопируй ник вручную: _mamont1k_";
+    copyButton.removeAttribute("data-copied");
+    notice.textContent = "Скопируй вручную: " + handle.textContent;
   }
+  clearTimeout(feedbackTimer);
+  feedbackTimer = setTimeout(() => {
+    copyButton.removeAttribute("data-copied");
+    notice.textContent = "";
+  }, 2500);
 });

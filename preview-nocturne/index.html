@@ -7,8 +7,8 @@
   <meta name="theme-color" content="#141318">
   <title>mamont1k — Python developer</title>
   <link rel="icon" href="avatar.jpg">
-  <link rel="stylesheet" href="profile.css?v=2">
-  <script defer src="profile.js?v=2"></script>
+  <link rel="stylesheet" href="profile.css?v=3">
+  <script defer src="profile.js?v=3"></script>
 </head>
 <body>
   <div class="film" aria-hidden="true"><video muted playsinline loop preload="none" disablepictureinpicture data-src="scene.mp4"></video></div>
@@ -32,14 +32,22 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 21V3h13M6 11h10"/></svg>
             <span>FunPay</span>
           </a></div>
-        <button id="copy" aria-label="Скопировать Discord ник _mamont1k_"><span>Discord</span> _mamont1k_ <span aria-hidden="true">⧉</span></button>
-        <span id="notice" role="status"></span>
+        <div class="discord">
+          <button id="copy" type="button" aria-label="Скопировать Discord ник _mamont1k_">
+            <span class="discord-name">Discord <strong id="handle">_mamont1k_</strong></span>
+            <span class="copy-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="8" y="8" width="12" height="13" rx="3"/><path d="M15 5V4a1 1 0 0 0-1-1H6a3 3 0 0 0-3 3v8a2 2 0 0 0 2 2"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 4 4 10-10"/></svg>
+            </span>
+          </button>
+          <span id="notice" role="status"></span>
+        </div>
       </header>
       <div class="work">
         <section aria-labelledby="projects"><h2 id="projects">Проекты</h2>
-<a class="project" href="https://hunterworld.space/"><article><b>Hunter Worlds</b><p>Сеть Minecraft-серверов</p></article></a>
-<a class="project" href="https://discord.com/invite/6G7dU3k3Zc"><article><b>Political World</b><p>Военно-политическая игра в Discord</p></article></a>
-<a class="project" href="https://discord.gg/t3WAAPPq2j"><article><b>LexiGPT</b><p>AI-бот для Discord</p></article></a>
+          <a class="project" target="_blank" rel="noopener noreferrer" href="https://hunterworld.space/"><article><b>Hunter Worlds</b><p>Сеть Minecraft-серверов</p></article></a>
+          <a class="project" target="_blank" rel="noopener noreferrer" href="https://discord.com/invite/6G7dU3k3Zc"><article><b>Political World</b><p>Военно-политическая игра в Discord</p></article></a>
+          <a class="project" target="_blank" rel="noopener noreferrer" href="https://discord.gg/t3WAAPPq2j"><article><b>LexiGPT</b><p>AI-бот для Discord</p></article></a>
         </section>
         <details class="stack"><summary>Стек</summary><dl>
         <dt>Backend</dt><dd>disnake, Discordeno, JavaScript</dd>
@@ -48,12 +56,8 @@
       </dl></details>
       </div>
       <footer>
-        <div class="sound">
-          <button type="button" id="sound"><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="sound-label">Включить звук</span></button>
-          <details class="player"><summary aria-label="Настройки плеера">Плеер</summary>
-            <audio controls loop preload="metadata" aria-label="Саундтрек профиля" src="../assets/stay-at-your-house.mp3"></audio>
-          </details>
-        </div>
+        <button type="button" id="sound"><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="sound-label">Включить звук</span></button>
+        <audio loop preload="metadata" src="../assets/stay-at-your-house.mp3"></audio>
         <span id="audio-status" role="status"></span>
       </footer>
     </div>
